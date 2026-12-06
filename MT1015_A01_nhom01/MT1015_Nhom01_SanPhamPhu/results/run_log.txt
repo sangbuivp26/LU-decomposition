@@ -1,0 +1,145 @@
+======================================================================
+NHAT KY THUC THI CHUONG TRINH luraw.py - DE TAI 1: PHAN TICH LU
+Hoc phan: Dai so tuyen tinh (MT1015) - Nhom 01 - GVHD: Nguyen Huu Hiep
+======================================================================
+
+-------------------- KICH BAN 1: scenario_1_ex31 --------------------
+Mo ta: Ví dụ 3.1 (Phân tích A = LU không hoán vị)
+Cap ma tran n = 3, nguong dung sai tol = 2.700e-11
+A =
+  [           2             1             1]
+  [           4             3             3]
+  [           8             7             9]
+b = [8.0, -2.0, 3.0]
+
+--- BUOC 1: KIEM TRA VA PHAN TICH ---
+A phan tich duoc LU khong can doi dong: A = L U.
+L =
+  [           1             0             0]
+  [           2             1             0]
+  [           4             3             1]
+U =
+  [           2             1             1]
+  [           0             1             1]
+  [           0             0             2]
+
+--- BUOC 2: GIAI HE A x = b ---
+Giai he bang phan tich LU.
+Nghiem duy nhat: x = [13.0, -30.5, 12.5]
+Kiem chung: det(A) = 4 | ||PA - LU||_F = 0.000e+00 | ||Ax - b||_2 = 0.000e+00
+
+-------------------- KICH BAN 2: scenario_2_ex32 --------------------
+Mo ta: Ví dụ 3.2 (a11 = 0, bắt buộc hoán vị PA = LU)
+Cap ma tran n = 3, nguong dung sai tol = 1.500e-11
+A =
+  [           0             3             1]
+  [           1            -1             0]
+  [          -1             2             5]
+b = [4.0, 1.0, 1.0]
+
+--- BUOC 1: KIEM TRA VA PHAN TICH ---
+A khong phan tich duoc LU khi khong doi dong.
+Tien hanh giao hoan de tim P A = L U (phan tich PLU).
+P =
+  [           0             1             0]
+  [           1             0             0]
+  [           0             0             1]
+L =
+  [           1             0             0]
+  [           0             1             0]
+  [          -1      0.333333             1]
+U =
+  [           1            -1             0]
+  [           0             3             1]
+  [           0             0       4.66667]
+
+--- BUOC 2: GIAI HE A x = b ---
+Giai he bang phan tich PLU.
+Nghiem duy nhat: x = [2.2857142857, 1.2857142857, 0.1428571429]
+Kiem chung: det(A) = -14 | ||PA - LU||_F = 0.000e+00 | ||Ax - b||_2 = 1.018e-15
+
+-------------------- KICH BAN 3: scenario_3_singular_consistent --------------------
+Mo ta: Hệ suy biến tương thích (Vô số nghiệm)
+Cap ma tran n = 3, nguong dung sai tol = 3.000e-11
+A =
+  [           1             2             3]
+  [           2             5             7]
+  [           3             7            10]
+b = [6.0, 14.0, 20.0]
+
+--- BUOC 1: KIEM TRA VA PHAN TICH ---
+A khong phan tich duoc LU khi khong doi dong.
+Tien hanh giao hoan de tim P A = L U (phan tich PLU).
+P =
+  [           0             0             1]
+  [           0             1             0]
+  [           1             0             0]
+L =
+  [           1             0             0]
+  [    0.666667             1             0]
+  [    0.333333            -1             1]
+U =
+  [           3             7            10]
+  [           0      0.333333      0.333333]
+  [           0             0             0]
+
+--- BUOC 2: GIAI HE A x = b ---
+He phuong trinh co vo so nghiem.
+Mot nghiem rieng (chon cac bien tu do bang 0) la: x = [2.0, 2.0, 0.0]
+So bien tu do: 1
+Kiem chung: det(A) = -0 | ||PA - LU||_F = 0.000e+00 | ||Ax - b||_2 = 0.000e+00
+
+-------------------- KICH BAN 4: scenario_4_singular_inconsistent --------------------
+Mo ta: Hệ suy biến mâu thuẫn (Vô nghiệm)
+Cap ma tran n = 3, nguong dung sai tol = 3.000e-11
+A =
+  [           1             2             3]
+  [           2             5             7]
+  [           3             7            10]
+b = [6.0, 14.0, 21.0]
+
+--- BUOC 1: KIEM TRA VA PHAN TICH ---
+A khong phan tich duoc LU khi khong doi dong.
+Tien hanh giao hoan de tim P A = L U (phan tich PLU).
+P =
+  [           0             0             1]
+  [           0             1             0]
+  [           1             0             0]
+L =
+  [           1             0             0]
+  [    0.666667             1             0]
+  [    0.333333            -1             1]
+U =
+  [           3             7            10]
+  [           0      0.333333      0.333333]
+  [           0             0             0]
+
+--- BUOC 2: GIAI HE A x = b ---
+He phuong trinh vo nghiem (khong tuong thich).
+Kiem chung: det(A) = -0 | ||PA - LU||_F = 0.000e+00 | ||Ax - b||_2 = N/A
+
+-------------------- KICH BAN 5: scenario_5_small_pivot --------------------
+Mo ta: Hệ phần tử trụ rất nhỏ (ε = 1e-16)
+Cap ma tran n = 2, nguong dung sai tol = 2.000e-12
+A =
+  [       1e-16             1]
+  [           1             1]
+b = [1.0, 2.0]
+
+--- BUOC 1: KIEM TRA VA PHAN TICH ---
+A khong phan tich duoc LU khi khong doi dong.
+Tien hanh giao hoan de tim P A = L U (phan tich PLU).
+P =
+  [           0             1]
+  [           1             0]
+L =
+  [           1             0]
+  [       1e-16             1]
+U =
+  [           1             1]
+  [           0             1]
+
+--- BUOC 2: GIAI HE A x = b ---
+Giai he bang phan tich PLU.
+Nghiem duy nhat: x = [1.0, 1.0]
+Kiem chung: det(A) = -1 | ||PA - LU||_F = 0.000e+00 | ||Ax - b||_2 = 0.000e+00

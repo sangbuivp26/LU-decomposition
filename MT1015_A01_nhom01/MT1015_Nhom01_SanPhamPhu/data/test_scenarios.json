@@ -1,0 +1,171 @@
+{
+  "metadata": {
+    "course": "MT1015",
+    "group": "Nhóm 01",
+    "topic": "Đề tài 1: Phân tích LU"
+  },
+  "scenarios": [
+    {
+      "id": "scenario_1_ex31",
+      "name": "Ví dụ 3.1 (Phân tích A = LU không hoán vị)",
+      "description": "Ma trận vuông 3x3 có mọi định thức con chính dẫn đầu khác 0 (Δ1=2, Δ2=2, Δ3=4).",
+      "A": [
+        [
+          2.0,
+          1.0,
+          1.0
+        ],
+        [
+          4.0,
+          3.0,
+          3.0
+        ],
+        [
+          8.0,
+          7.0,
+          9.0
+        ]
+      ],
+      "b": [
+        8.0,
+        -2.0,
+        3.0
+      ],
+      "expected_method": "LU",
+      "expected_status": "Nghiệm duy nhất",
+      "expected_x": [
+        13.0,
+        -30.5,
+        12.5
+      ],
+      "expected_det": 4.0
+    },
+    {
+      "id": "scenario_2_ex32",
+      "name": "Ví dụ 3.2 (a11 = 0, bắt buộc hoán vị PA = LU)",
+      "description": "Ma trận vuông 3x3 có phần tử chốt đầu tiên a11 = 0, cần đổi hàng 1 và 2.",
+      "A": [
+        [
+          0.0,
+          3.0,
+          1.0
+        ],
+        [
+          1.0,
+          -1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          2.0,
+          5.0
+        ]
+      ],
+      "b": [
+        4.0,
+        1.0,
+        1.0
+      ],
+      "expected_method": "PLU",
+      "expected_status": "Nghiệm duy nhất",
+      "expected_x": [
+        2.2857142857142856,
+        1.2857142857142858,
+        0.14285714285714285
+      ],
+      "expected_det": -14.0
+    },
+    {
+      "id": "scenario_3_singular_consistent",
+      "name": "Hệ suy biến tương thích (Vô số nghiệm)",
+      "description": "Ma trận hạng 2 (hàng 3 = hàng 1 + hàng 2) và vế phải tương thích (1 biến tự do).",
+      "A": [
+        [
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          2.0,
+          5.0,
+          7.0
+        ],
+        [
+          3.0,
+          7.0,
+          10.0
+        ]
+      ],
+      "b": [
+        6.0,
+        14.0,
+        20.0
+      ],
+      "expected_method": "PLU",
+      "expected_status": "Vô số nghiệm (1 biến tự do)",
+      "expected_x": [
+        2.0,
+        2.0,
+        0.0
+      ],
+      "expected_det": 0.0
+    },
+    {
+      "id": "scenario_4_singular_inconsistent",
+      "name": "Hệ suy biến mâu thuẫn (Vô nghiệm)",
+      "description": "Cùng ma trận suy biến hạng 2 nhưng vế phải mâu thuẫn (b3 != b1 + b2).",
+      "A": [
+        [
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          2.0,
+          5.0,
+          7.0
+        ],
+        [
+          3.0,
+          7.0,
+          10.0
+        ]
+      ],
+      "b": [
+        6.0,
+        14.0,
+        21.0
+      ],
+      "expected_method": "PLU",
+      "expected_status": "Vô nghiệm",
+      "expected_x": null,
+      "expected_det": 0.0
+    },
+    {
+      "id": "scenario_5_small_pivot",
+      "name": "Hệ phần tử trụ rất nhỏ (ε = 1e-16)",
+      "description": "Kiểm chứng tính ổn định số của chiến lược chọn trụ từng phần khi a11 = 1e-16.",
+      "A": [
+        [
+          1e-16,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "b": [
+        1.0,
+        2.0
+      ],
+      "expected_method": "PLU",
+      "expected_status": "Nghiệm duy nhất (ổn định số)",
+      "expected_x": [
+        1.0,
+        1.0
+      ],
+      "expected_det": -1.0
+    }
+  ]
+}
