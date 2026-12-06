@@ -40,7 +40,7 @@ MT1015_Nhom01_SanPhamPhu/
 ------------------------------------------------------------------------
 2. HƯỚNG DẪN CHẠY KIỂM CHỨNG NHANH
 ------------------------------------------------------------------------
-Yêu cầu: Python 3.8+ (không cần cài thêm thư viện ngoài để chạy thuật toán cốt lõi).
+Yêu cầu: Python 3.8+
 
 - Chạy chế độ nhập tay từ bàn phím:
       python src/luraw.py
